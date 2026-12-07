@@ -1,30 +1,10 @@
-# SceneSense — Presentation content
-
-## 1. Objective (20 s)
-Classify natural scenes into six categories and compare a custom CNN, regularization and transfer learning.
-
-## 2. Dataset (35 s)
-Intel Image Classification. 12,632 training / 1,402 validation / 3,000 test images. RGB, 160 × 160. Fixed stratified split. The test set is reserved for final evaluation.
-
-## 3. CNN (45 s)
-Show the actual architecture in `src/scenesense/models.py`: Conv2D (32, 64, 128), ReLU, max pooling, global average pooling, Dense(128), softmax(6). Explain that the first convolution has 896 parameters.
-
-## 4. Training (40 s)
-Show `compile_model()` and `model.fit()` in the source code. Adam, sparse categorical cross-entropy, batch size 32. Explain gradients, learning rate, early stopping and selection by validation loss.
-
-## 5. Regularization (40 s)
-E1: 86.45%; E2: 81.38%; E3: 83.59% (validation accuracy at selected checkpoints). Augmentation did not improve accuracy in this run. Dropout partially improved E2. Show the real training and validation curves.
-
-## 6. Transfer learning (45 s)
-Show `build_mobilenet()` and `enable_fine_tuning()`. E4 freezes the ImageNet backbone; E5 adjusts some of the last layers with learning rate 0.00001. BatchNormalization remains frozen. Explain the [-1, 1] normalization.
-
-## 7. Validation results (40 s)
-E4: 91.87%; E5: 92.30%. E5 has the lowest validation loss (0.2047). Explain that these are the accuracies of the checkpoints selected by loss, not the maximum accuracies during training.
-
-## 8. Test results and limitations (40 s)
-92.63% test accuracy, macro-F1 0.9275. Show the confusion matrix: 97 glacier/mountain errors and 72 buildings/street errors. Only one run per configuration; the small fine-tuning improvement is not guaranteed. All runs used Adam.
-
-## 9. Conclusion (20 s)
-The transfer-learning approach performed best in this experiment. Regularization does not always improve accuracy. We learned to compare models on validation data and evaluate the selected model on a separate test set.
-
-Use `results/figures/training_curves.svg` and `results/evaluation/test_mobilenet_finetune/confusion_matrix.png` for the figures. Total planned duration: 5 min 25 s.
+# SceneSense — Presentation
+1. Objective: six-class classification; compare CNN, regularization and transfer learning.
+2. Dataset: 12,632 / 1,402 / 3,000 images, RGB 160 × 160, fixed split, separate test set.
+3. CNN: three Conv-ReLU-Pool blocks, 160 → 80 → 40 → 20, GAP, dense, softmax. First convolution: 896 parameters; total 110,534. Explain parameter sharing.
+4. Training: show compile_model and model.fit; Adam, sparse cross-entropy, batch size 32, early stopping.
+5. Original regularization results: 86.45%, 81.38%, 83.59% at minimum-loss checkpoints. Augmentation reduced accuracy; dropout partially improved it.
+6. Transfer learning: frozen MobileNetV2 (91.87%) and fine-tuning (92.30%) in original run. BatchNorm frozen, LR 1e-5.
+7. Model selection: minimum validation loss, E5. Original loss 0.2047; reproduced loss 0.2042.
+8. Test and reproduction: both runs 92.63%; December macro-F1 0.92744. Same split; not independent test sets. Two runs do not establish significance.
+9. Conclusion: transfer learning performed best in both runs; regularization did not always help.

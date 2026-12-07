@@ -1,0 +1,2 @@
+# Reproduction — 7 December 2026
+The recorded outputs in this folder are from a second training run, using the same split and configurations as the November run. The split file matches the original Git blob exactly. `commit.txt` records the code used to train the models. The Keras checkpoint files are stored locally / on Google Drive and excluded from GitHub by default. The full environment is a record of the Colab runtime, not a portable installation requirements file.

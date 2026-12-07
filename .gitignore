@@ -10,6 +10,7 @@ build/
 dist/
 data/
 results/models/
+results/reproduction/models/
 results/evaluation/
 results/*.csv
 results/*.json
@@ -20,5 +21,4 @@ results/*.keras
 *.pt
 *.pth
 *.ckpt
-
 runs/

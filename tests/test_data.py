@@ -46,3 +46,10 @@ def test_read_detects_missing_image(small_dataset, tmp_path):
 def test_invalid_validation_fraction(small_dataset, tmp_path):
     with pytest.raises(ValueError):
         build_manifest(small_dataset, tmp_path / "invalid.csv", validation_fraction=0)
+
+
+def test_flat_root_is_not_used_for_both_splits(tmp_path):
+    for cls in CLASSES:
+        (tmp_path / cls).mkdir()
+    with pytest.raises(FileNotFoundError):
+        build_manifest(tmp_path, tmp_path / "manifest.csv")

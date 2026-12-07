@@ -1,4 +1,6 @@
 """One-epoch smoke test. The tiny synthetic dataset cannot measure scientific accuracy."""
+import pytest
+
 from scenesense.config import Settings
 from scenesense.data import build_manifest
 from scenesense.evaluation import evaluate_one, plot_training, select_model
@@ -13,6 +15,8 @@ def test_train_save_evaluate_cnn(small_dataset, tmp_path):
     assert info["epochs_completed"] == 1
     assert checkpoint_path(cfg.output_dir, "cnn_baseline").is_file()
     assert select_model(cfg) == "cnn_baseline"
+    with pytest.raises(ValueError, match="Complete all five"):
+        select_model(cfg, require_all=True)
     assert plot_training(cfg).is_file()
     metrics = evaluate_one(cfg, "cnn_baseline", "test")
     assert metrics["samples"] == 12

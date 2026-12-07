@@ -17,7 +17,6 @@ def _find_class_folder(data_dir: Path, split: str) -> Path:
     candidates = [
         data_dir / split / split,
         data_dir / split,
-        data_dir,
     ]
     for folder in candidates:
         if folder.is_dir() and all((folder / name).is_dir() for name in CLASSES):

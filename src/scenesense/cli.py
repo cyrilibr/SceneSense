@@ -55,6 +55,8 @@ def run(argv=None):
         print(train_all(settings))
     elif args.command == "evaluate":
         if args.experiment:
+            if args.split == "test":
+                parser.error("Use evaluate without --experiment for the final test. Use --split validation for individual models.")
             print(evaluate_one(settings, args.experiment, args.split))
         elif args.split == "test":
             print(evaluate_final(settings))

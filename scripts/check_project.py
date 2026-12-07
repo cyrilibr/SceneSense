@@ -1,17 +1,17 @@
-"""Check notebook validity and the presence of all expected deliverables."""
+"""Check notebooks and required project files."""
 from pathlib import Path
 import nbformat
 
 ROOT = Path(__file__).resolve().parents[1]
 required = [
-    ROOT / "README.md", ROOT / "pyproject.toml", ROOT / "docs/rapport.md",
-    ROOT / "docs/questions_oral.md", ROOT / "slides/SceneSense_presentation.pptx",
+    "README.md", "pyproject.toml", "docs/rapport.md",
+    "slides/presentation.md", "results/figures/training_curves.svg",
+    "results/validation_summary.csv",
 ]
-for path in required:
-    if not path.is_file():
-        raise SystemExit(f"Missing deliverable: {path}")
-    print(f"OK {path.relative_to(ROOT)}")
+for name in required:
+    if not (ROOT / name).is_file():
+        raise SystemExit(f"Missing file: {name}")
 for path in sorted((ROOT / "notebooks").glob("*.ipynb")):
     nbformat.validate(nbformat.read(path, as_version=4))
-    print(f"OK {path.relative_to(ROOT)}")
+    print(f"OK {path.name}")
 print("Project file checks passed")

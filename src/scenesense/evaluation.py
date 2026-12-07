@@ -28,9 +28,11 @@ def load_validation_results(settings):
     return pd.DataFrame(results)
 
 
-def select_model(settings):
+def select_model(settings, require_all=False):
     """Select by validation loss without consulting the test split."""
     frame = load_validation_results(settings)
+    if require_all and set(frame["experiment"]) != set(EXPERIMENTS):
+        raise ValueError("Complete all five validation experiments before final test evaluation.")
     return str(frame.sort_values(["validation_loss", "experiment"]).iloc[0]["experiment"])
 
 
@@ -109,7 +111,7 @@ def evaluate_one(settings: Settings, experiment: str, split="test"):
 
 
 def evaluate_final(settings: Settings):
-    exp = select_model(settings)
+    exp = select_model(settings, require_all=True)
     result = evaluate_one(settings, exp, split="test")
     print(f"Selected on validation loss: {exp}")
     print(f"Final test accuracy: {result['accuracy']:.4f}; macro F1: {result['macro_f1']:.4f}")

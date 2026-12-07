@@ -1,10 +1,10 @@
-# Ordre d'exécution des notebooks
+# Notebooks
 
-Ouvrir ces notebooks depuis la racine du projet SceneSense dans Jupyter, ou placer le dossier dans `/content/SceneSense` avec Google Colab. Installer les dépendances et télécharger le dataset en suivant le README principal.
+Open the notebooks in order after installing the requirements. By default they read the original measurements from `results/`. Dataset examples require the Intel images. Training and final evaluation are optional and write new results to `runs/reproduction/`, not the original results directory. The default results notebook can be used without the dataset or checkpoints.
 
-1. `01_dataset.ipynb` : inspection et découpage.
-2. `02_custom_cnn.ipynb` : CNN de référence, augmentation, dropout.
-3. `03_transfer_learning.ipynb` : MobileNetV2 gelé puis fine-tuning.
-4. `04_results.ipynb` : choix final sur validation, puis test et analyse des erreurs.
+1. Dataset and split
+2. Custom CNN, augmentation and dropout
+3. Transfer learning and fine-tuning
+4. Results and error analysis
 
-Les cellules ne contiennent pas de sorties d'entraînement simulées. Elles écrivent les résultats mesurés dans `results/`.
+Saved tables in Markdown describe the original recorded measurements. They are not fabricated notebook execution outputs. Execute the cells to generate live outputs.

@@ -1,6 +1,8 @@
 # SceneSense — Scene image classification
 ESILV A4 — Deep Learning
 
+**Project team:** Cyril IBRAHIM, Valentin FOURNEL, Noham SANTENAC, Ismael Wane
+
 ## Objective and dataset
 We classify images into six categories: buildings, forest, glacier, mountain, sea and street. We use 12,632 training images, 1,402 validation images and 3,000 official test images from Intel Image Classification. RGB images are resized to 160 × 160. The split is stratified with seed 42. The test set remains separate during training and selection.
 

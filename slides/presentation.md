@@ -1,4 +1,7 @@
 # SceneSense — Presentation
+
+**Project team:** Cyril IBRAHIM, Valentin FOURNEL, Noham SANTENAC, Ismael Wane
+
 1. Objective: six-class classification; compare CNN, regularization and transfer learning.
 2. Dataset: 12,632 / 1,402 / 3,000 images, RGB 160 × 160, fixed split, separate test set.
 3. CNN: three Conv-ReLU-Pool blocks, 160 → 80 → 40 → 20, GAP, dense, softmax. First convolution: 896 parameters; total 110,534. Explain parameter sharing.

@@ -2,6 +2,8 @@
 
 ESILV A4 — Deep Learning project
 
+**Project team:** Cyril IBRAHIM, Valentin FOURNEL, Noham SANTENAC, Ismael Wane
+
 ## Objective
 Classify six scene categories and compare a custom CNN with MobileNetV2 pretrained on ImageNet. Study augmentation, dropout and fine-tuning.
 

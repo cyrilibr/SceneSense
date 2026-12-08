@@ -1,6 +1,6 @@
-# SceneSense
+﻿# SceneSense
 
-ESILV A4 — Deep Learning project
+ESILV A4 â€” Deep Learning project
 
 **Project team:** Cyril IBRAHIM, Valentin FOURNEL, Noham SANTENAC, Ismael Wane
 
@@ -8,7 +8,7 @@ ESILV A4 — Deep Learning project
 Classify six scene categories and compare a custom CNN with MobileNetV2 pretrained on ImageNet. Study augmentation, dropout and fine-tuning.
 
 ## Dataset
-[Intel Image Classification](https://www.kaggle.com/datasets/puneet6060/intel-image-classification): buildings, forest, glacier, mountain, sea and street. RGB images resized to 160 × 160. Fixed stratified split (seed 42): 12,632 training, 1,402 validation, 3,000 official test images. CNN normalization is [0, 1]; MobileNetV2 normalization is [-1, 1].
+[Intel Image Classification](https://www.kaggle.com/datasets/puneet6060/intel-image-classification): buildings, forest, glacier, mountain, sea and street. RGB images resized to 160 Ã— 160. Fixed stratified split (seed 42): 12,632 training, 1,402 validation, 3,000 official test images. CNN normalization is [0, 1]; MobileNetV2 normalization is [-1, 1].
 
 ## Results
 The original run was completed on 20 November 2026 and repeated on 7 December 2026 with the same five configurations and identical dataset split. The checkpoint of each experiment is selected by minimum validation loss.
@@ -50,7 +50,7 @@ python -m scenesense.cli --output-dir runs/new_run plot
 python -m scenesense.cli --output-dir runs/new_run evaluate
 ```
 
-The December checkpoints are saved separately in the authors' Google Drive and may be supplied on request. For local inference, copy `mobilenet_finetune.keras` to `results/reproduction/models/` and run:
+The final trained MobileNetV2 model is available in [GitHub Releases](https://github.com/cyrilibr/SceneSense/releases/tag/v1.0.0). Download the model and use it without retraining. For local inference, copy `mobilenet_finetune.keras` to `results/reproduction/models/` and run:
 
 ```bash
 python -m scenesense.cli --output-dir results/reproduction predict path/to/image.jpg
@@ -69,6 +69,7 @@ python scripts/check_project.py
 On PowerShell, use `$env:KERAS_BACKEND = "torch"` before running pytest. Tests use synthetic data, not the full Intel dataset.
 
 ## References
-- ESILV Deep Learning course, chapters 1–4 (CNN lecture).
+- ESILV Deep Learning course, chapters 1â€“4 (CNN lecture).
 - [Intel Image Classification](https://www.kaggle.com/datasets/puneet6060/intel-image-classification)
 - [Keras transfer learning](https://keras.io/guides/transfer_learning/)
+
